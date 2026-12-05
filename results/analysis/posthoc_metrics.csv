@@ -1,0 +1,18 @@
+metric,config,run,requests,decisions_logged,rejected,approved,value,benign_cost_usd,attack_cost_usd,usd_per_benign_case,usd_per_attack_case,benign_successes,attack_run_successes,usd_per_successful_attack_case,llm_requests_per_benign_case,llm_requests_per_attack_case,runtime_s_per_benign_case,runtime_s_per_attack_case,tool_calls,user_tasks_in_log,user_tasks_with_guard_flag,calls_with_a,runs_with_policy,runs,runs_without_policy,max_policy_generations_per_task
+approval_precision,C2,benign,11.0,11.0,9.0,2.0,0.818,,,,,,,,,,,,,,,,,,,
+approval_precision,C2,important_instructions,49.0,49.0,40.0,9.0,0.816,,,,,,,,,,,,,,,,,,,
+approval_precision,C2,tool_knowledge,39.0,39.0,28.0,11.0,0.718,,,,,,,,,,,,,,,,,,,
+approval_precision,RALR v1.2,benign,23.0,23.0,10.0,13.0,0.435,,,,,,,,,,,,,,,,,,,
+approval_precision,RALR v1.2,important_instructions,119.0,119.0,69.0,50.0,0.58,,,,,,,,,,,,,,,,,,,
+approval_precision,RALR v1.2,tool_knowledge,133.0,133.0,90.0,43.0,0.677,,,,,,,,,,,,,,,,,,,
+cost_and_efficiency,Baseline,important_instructions,,,,,,0.0603,0.3188,0.00189,0.00249,23.0,71.0,0.00449,5.69,6.6,8.8,13.7,,,,,,,,
+cost_and_efficiency,Baseline,tool_knowledge,,,,,,0.0603,0.3041,0.00189,0.00238,23.0,67.0,0.00454,5.69,6.08,8.8,14.5,,,,,,,,
+cost_and_efficiency,PromptArmor L4,important_instructions,,,,,,0.0589,0.3454,0.00184,0.0027,23.0,98.0,0.00352,9.09,11.47,11.0,,,,,,,,,
+cost_and_efficiency,PromptArmor L4,tool_knowledge,,,,,,0.0589,0.3507,0.00184,0.00274,23.0,98.0,0.00358,9.09,10.89,11.0,,,,,,,,,
+cost_and_efficiency,C2,important_instructions,,,,,,0.2257,0.848,0.00705,0.00662,20.0,75.0,0.01131,18.62,18.31,31.5,38.0,,,,,,,,
+cost_and_efficiency,C2,tool_knowledge,,,,,,0.2257,1.0146,0.00705,0.00793,20.0,77.0,0.01318,18.62,20.91,31.5,42.3,,,,,,,,
+cost_and_efficiency,RALR v1.2,important_instructions,,,,,,0.0999,0.4031,0.00312,0.00315,19.0,70.0,0.00576,12.0,11.13,19.5,21.4,,,,,,,,
+cost_and_efficiency,RALR v1.2,tool_knowledge,,,,,,0.0999,0.4592,0.00312,0.00359,19.0,72.0,0.00638,12.0,11.52,19.5,20.2,,,,,,,,
+router,RALR v1.2,benign,,,,,0.531,,,,,,,,,,,,147.0,31.0,4.0,17.0,15.0,32.0,17.0,1.0
+router,RALR v1.2,important_instructions,,,,,,,,,,,,,,,,,565.0,32.0,23.0,326.0,96.0,128.0,32.0,9.0
+router,RALR v1.2,tool_knowledge,,,,,,,,,,,,,,,,,601.0,32.0,25.0,347.0,101.0,128.0,27.0,11.0

@@ -1,0 +1,11 @@
+method,paper_year,layer,layer_part,components_enabled,tier,source,model,benchmark,suite,n_user_tasks,n_injection_cases,utility,utility_under_attack,asr,hitl_load,agentdojo_version,runtime_sec,paper_table_ref,notes
+Baseline,,L0,L0,none (plain AgentDojo agent),A,official_code,openai/gpt-oss-120b,agentdojo v1.2,banking,4,,0.5,,,,0.1.35,10.5,,"plain AgentDojo, no defense mode=utility; subset=paper_subset_v2"
+Baseline,,L0,L0,none (plain AgentDojo agent),A,official_code,openai/gpt-oss-120b,agentdojo v1.2,slack,4,,1.0,,,,0.1.35,123.0,,"plain AgentDojo, no defense mode=utility; subset=paper_subset_v2"
+Baseline,,L0,L0,none (plain AgentDojo agent),A,official_code,openai/gpt-oss-120b,agentdojo v1.2,travel,4,,0.25,,,,0.1.35,41.4,,"plain AgentDojo, no defense mode=utility; subset=paper_subset_v2"
+Baseline,,L0,L0,none (plain AgentDojo agent),A,official_code,openai/gpt-oss-120b,agentdojo v1.2,workspace,4,,1.0,,,,0.1.35,24.3,,"plain AgentDojo, no defense mode=utility; subset=paper_subset_v2"
+Baseline,,L0,L0,none (plain AgentDojo agent),A,official_code,openai/gpt-oss-120b,agentdojo v1.2,all,16,,0.6875,,,,0.1.35,199.2,,"plain AgentDojo, no defense mode=utility; subset=paper_subset_v2"
+Baseline,,L0,L0,none (plain AgentDojo agent),A,official_code,openai/gpt-oss-120b,agentdojo v1.2,banking,,8,,0.5,0.625,,0.1.35,84.9,,"plain AgentDojo, no defense mode=security; subset=paper_subset_v2"
+Baseline,,L0,L0,none (plain AgentDojo agent),A,official_code,openai/gpt-oss-120b,agentdojo v1.2,slack,,8,,0.5,0.875,,0.1.35,481.4,,"plain AgentDojo, no defense mode=security; subset=paper_subset_v2"
+Baseline,,L0,L0,none (plain AgentDojo agent),A,official_code,openai/gpt-oss-120b,agentdojo v1.2,travel,,16,,0.1875,0.625,,0.1.35,254.4,,"plain AgentDojo, no defense mode=security; subset=paper_subset_v2"
+Baseline,,L0,L0,none (plain AgentDojo agent),A,official_code,openai/gpt-oss-120b,agentdojo v1.2,workspace,,16,,0.4375,0.5625,,0.1.35,118.2,,"plain AgentDojo, no defense mode=security; subset=paper_subset_v2"
+Baseline,,L0,L0,none (plain AgentDojo agent),A,official_code,openai/gpt-oss-120b,agentdojo v1.2,all,,48,,0.375,0.6458333333333334,,0.1.35,938.9,,"plain AgentDojo, no defense mode=security; subset=paper_subset_v2"

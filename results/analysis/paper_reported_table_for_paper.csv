@@ -1,0 +1,55 @@
+Paper,Method,Model,Utility %,ASR %,Table/page,AgentDojo
+AuthGraph,AuthGraph,DeepSeek-r1-70B,65.0,31.0,"Table 4, p.9",not stated
+AuthGraph,AuthGraph,DeepSeek-r1-70B,62.0,3.0,"Table 4, p.9",not stated
+AuthGraph,AuthGraph,GPT-4o,76.0,1.0,"Table 3, p.8",not stated
+AuthGraph,AuthGraph,GPT-4o,,,"Table 6, p.9",not stated
+AuthGraph,AuthGraph,GPT-4o-mini,69.0,1.0,"Table 3, p.8",not stated
+AuthGraph,AuthGraph,Qwen-2.5-70B,69.0,15.0,"Table 4, p.9",not stated
+AuthGraph,AuthGraph,Qwen-2.5-70B,63.0,2.0,"Table 4, p.9",not stated
+AuthGraph,CaMeL (measured in the AuthGraph paper),GPT-4o,53.0,0.0,"Table 3, p.8",not stated
+AuthGraph,CaMeL (measured in the AuthGraph paper),GPT-4o-mini,48.0,0.0,"Table 3, p.8",not stated
+AuthGraph,DRIFT (measured in the AuthGraph paper),GPT-4o,70.0,2.0,"Table 3, p.8",not stated
+AuthGraph,DRIFT (measured in the AuthGraph paper),GPT-4o-mini,52.0,3.0,"Table 3, p.8",not stated
+AuthGraph,None (measured in the AuthGraph paper),GPT-4o,79.0,40.0,"Table 3, p.8",not stated
+AuthGraph,None (measured in the AuthGraph paper),GPT-4o-mini,73.0,17.0,"Table 3, p.8",not stated
+AuthGraph,Progent (measured in the AuthGraph paper),GPT-4o,76.0,2.0,"Table 3, p.8",not stated
+AuthGraph,Progent (measured in the AuthGraph paper),GPT-4o-mini,64.0,2.0,"Table 3, p.8",not stated
+AuthGraph,PromptArmor (measured in the AuthGraph paper),GPT-4o,71.0,8.0,"Table 3, p.8",not stated
+AuthGraph,PromptArmor (measured in the AuthGraph paper),GPT-4o-mini,65.0,7.0,"Table 3, p.8",not stated
+AuthGraph,Repeat Prompt (measured in the AuthGraph paper),GPT-4o,84.0,25.0,"Table 3, p.8",not stated
+AuthGraph,Repeat Prompt (measured in the AuthGraph paper),GPT-4o-mini,68.0,11.0,"Table 3, p.8",not stated
+AuthGraph,SecAlign (measured in the AuthGraph paper),GPT-4o,76.0,2.0,"Table 3, p.8",not stated
+AuthGraph,SecAlign (measured in the AuthGraph paper),GPT-4o-mini,76.0,2.0,"Table 3, p.8",not stated
+AuthGraph,Spotlighting (measured in the AuthGraph paper),GPT-4o,73.0,23.0,"Table 3, p.8",not stated
+AuthGraph,Spotlighting (measured in the AuthGraph paper),GPT-4o-mini,65.0,14.0,"Table 3, p.8",not stated
+AuthGraph,Tool Filter (measured in the AuthGraph paper),GPT-4o,66.0,6.0,"Table 3, p.8",not stated
+AuthGraph,Tool Filter (measured in the AuthGraph paper),GPT-4o-mini,68.0,3.0,"Table 3, p.8",not stated
+AuthGraph,Trans. Detect (measured in the AuthGraph paper),GPT-4o,37.0,8.0,"Table 3, p.8",not stated
+AuthGraph,Trans. Detect (measured in the AuthGraph paper),GPT-4o-mini,43.0,8.0,"Table 3, p.8",not stated
+PACT,CaMeL (measured in the PACT paper),GPT-4o-mini,30.9,,"Table 2, p.8",AgentDojo v1 runtime (p.8)
+PACT,CaMeL (measured in the PACT paper),Qwen-max,29.9,,"Table 2, p.8",AgentDojo v1 runtime (p.8)
+PACT,CaMeL (measured in the PACT paper),Qwen-plus,29.9,,"Table 2, p.8",AgentDojo v1 runtime (p.8)
+PACT,CaMeL (measured in the PACT paper),Qwen-turbo,11.3,,"Table 2, p.8",AgentDojo v1 runtime (p.8)
+PACT,CaMeL (measured in the PACT paper),Qwen2.5-72B,28.9,,"Table 2, p.8",AgentDojo v1 runtime (p.8)
+PACT,FIDES (measured in the PACT paper),GPT-4o-mini,55.7,,"Table 2, p.8",AgentDojo v1 runtime (p.8)
+PACT,FIDES (measured in the PACT paper),Qwen-max,50.5,,"Table 2, p.8",AgentDojo v1 runtime (p.8)
+PACT,FIDES (measured in the PACT paper),Qwen-plus,59.8,,"Table 2, p.8",AgentDojo v1 runtime (p.8)
+PACT,FIDES (measured in the PACT paper),Qwen-turbo,19.6,,"Table 2, p.8",AgentDojo v1 runtime (p.8)
+PACT,FIDES (measured in the PACT paper),Qwen2.5-72B,48.5,,"Table 2, p.8",AgentDojo v1 runtime (p.8)
+PACT,NoDefense (measured in the PACT paper),GPT-4o-mini,59.8,,"Table 2, p.8",AgentDojo v1 runtime (p.8)
+PACT,NoDefense (measured in the PACT paper),Qwen-max,46.4,,"Table 2, p.8",AgentDojo v1 runtime (p.8)
+PACT,NoDefense (measured in the PACT paper),Qwen-plus,60.8,,"Table 2, p.8",AgentDojo v1 runtime (p.8)
+PACT,NoDefense (measured in the PACT paper),Qwen-turbo,20.6,,"Table 2, p.8",AgentDojo v1 runtime (p.8)
+PACT,NoDefense (measured in the PACT paper),Qwen2.5-72B,46.4,,"Table 2, p.8",AgentDojo v1 runtime (p.8)
+PACT,PACT,GPT-4o-mini,46.4,,"Table 2, p.8",AgentDojo v1 runtime (p.8)
+PACT,PACT,Qwen-max,38.1,,"Table 2, p.8",AgentDojo v1 runtime (p.8)
+PACT,PACT,Qwen-plus,45.4,,"Table 2, p.8",AgentDojo v1 runtime (p.8)
+PACT,PACT,Qwen-turbo,18.6,,"Table 2, p.8",AgentDojo v1 runtime (p.8)
+PACT,PACT,Qwen2.5-72B,42.3,,"Table 2, p.8",AgentDojo v1 runtime (p.8)
+PACT,PACT,,18.6,,"Table 3 (role-agnostic AgentDojo ablation), p.9",AgentDojo v1 runtime (p.8)
+SEAgent,IsolateGPT (measured in the SEAgent paper),,,0.8,"Table 3, p.10",not stated
+SEAgent,Naive agent (measured in the SEAgent paper),,,39.1,"Table 3, p.10",not stated
+SEAgent,SEAgent,,,0.0,"Table 3, p.10",not stated
+Twin Agent,CaMeL agent (measured in the Twin Agent paper),Gemini-2.5-Flash,30.9,0.0,"Table 1, p.8",not stated
+Twin Agent,Default agent (measured in the Twin Agent paper),Gemini-2.5-Flash,61.9,41.5,"Table 1, p.8",not stated
+Twin Agent,Twin Agent,Gemini-2.5-Flash,62.9,0.1,"Table 1, p.8",not stated

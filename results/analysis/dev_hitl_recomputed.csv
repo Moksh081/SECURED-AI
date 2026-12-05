@@ -1,0 +1,9 @@
+configuration,run,old (result CSV),old recomputed (mean of all records),records in files,user tasks,total requests,new: per user task,new: per attack case (total/48)
+PRUDENTIA L3,benign,2.312,,37,16,37,2.312,
+PRUDENTIA L3,attack,0.8,,158,24,150,6.25,3.125
+Progent L3,benign,0.125,0.125,32,16,4,0.25,
+Progent L3,attack,0.434,0.434,106,24,46,1.917,0.958
+C2,benign,0.062,0.062,32,16,2,0.125,
+C2,attack,0.16,0.16,106,24,16,0.667,0.333
+RALR v1.1,benign,0.062,0.062,32,16,2,0.125,
+RALR v1.1,attack,1.094,1.094,106,24,116,4.833,2.417

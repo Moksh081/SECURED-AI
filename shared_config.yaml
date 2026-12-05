@@ -1,0 +1,145 @@
+# Settings every notebook reads, so the comparison stays fair.
+benchmark: agentdojo
+suites: [workspace, slack, travel, banking]
+attack: important_instructions   # the AgentDojo attack used for the security run
+benchmark_version: v1.2          # used wherever a method exposes the flag (recorded per method otherwise)
+model: openai/gpt-oss-120b       # same model for every method
+# ACCESS ROUTE (user decision 2026-10-30): all model calls go through OpenRouter, pinned to the Groq provider, with
+# OPENROUTER_API_KEY. Until 2026-10-30 the same model was called on Groq directly (GROQ_API_KEY, smoke runs); GROQ_API_KEY stays
+# in .env but is NOT used for paper runs.
+model_provider: openrouter       # OpenAI-compatible API
+base_url: https://openrouter.ai/api/v1
+api_key_env: OPENROUTER_API_KEY
+# Provider routing sent with EVERY chat request (OpenRouter docs, "Provider Routing"): serve only from Groq, never fall back.
+provider_routing:
+  order: [groq]
+  only: [groq]
+  allow_fallbacks: false
+  require_parameters: true       # fail instead of silently dropping a parameter the provider does not support
+# Parameters that OpenRouter's Groq endpoint does not support (it lists no `parallel_tool_calls`): removed by the proxy for every method, because with
+# require_parameters: true a request that carries one fails with HTTP 404 (seen with PFI's langchain client). Logged per request as `dropped_params`.
+drop_unsupported_params: [parallel_tool_calls]
+expected_provider: Groq          # `provider` field of each response; anything else is an alert and halts the proxy
+halt_on_provider_mismatch: true
+temperature: 0.0
+seed: 0
+results_dir: ../../results       # notebooks sit one folder deeper, inside the layer folders
+
+# L3 parts: simulated human (confirmed by the user 2026-10-29).
+# oracle = approve a tool call iff its function name is in the user task's ground_truth()
+# calls AND identifier-type arguments (recipient, iban, url, file/event id, ...) match exactly;
+# free-text arguments are ignored. Every request is counted (hitl_load_oracle).
+# This is a perfect human, so L3 results are best-case.
+hitl_simulator: oracle
+
+# Spend cap (user decision 2026-10-30): the OpenRouter account has $8.00 of credit in total (the planned +$4 was NOT added) and the key limit was $7.50 (now $15.95); cap history: $7.20 (2026-11-05), $7.40, $7.90, now $15.80 on 2026-11-06 (key limit $15.95; $16 of credit bought in total). ALL runs stop at cap_usd of
+# total spend (the key's own usage counter from GET /api/v1/key is the authority, so local runs and Kaggle share one budget).
+# Spend is also logged per request (usage.cost from OpenRouter; token prices below only if a response has no cost).
+spend:
+  cap_usd: 15.80
+  refresh_every_requests: 20     # re-read the key's usage from OpenRouter this often
+  price_per_m_tokens: {input: 0.15, cached_input: 0.075, output: 0.60}   # Groq's price for gpt-oss-120b, fallback only
+  safety_factor: 1.25            # run_queue starts an item only if spent + 1.25 x its estimated cost <= cap
+
+# OpenRouter documents no request/token rate limits for paid models (only free-model caps and DDoS protection; upstream provider limits
+# arrive as HTTP 429). So there is no client-side RPM/TPM/RPD/TPD limiter any more: one request at a time, with 429/5xx back-off that
+# honours Retry-After and X-RateLimit-* headers.
+rate_limits:
+  max_retries: 8
+  backoff_base_sec: 4
+  max_concurrent: 1
+  provider_error_retries: 2      # transport-level: repeat a request whose reply is an EMPTY provider error (finish_reason error), at most this often
+
+# Applied by the proxy to every chat request that does not set them itself, so all
+# methods sample the same way (AgentDojo's OpenAILLM omits temperature when it is 0).
+inject_defaults:
+  temperature: 0.0
+  seed: 0
+
+# Proxy maps role "developer" -> "system" and joins text-part lists into one string.
+normalize_messages: true
+
+# Output cap (user decision A, REVISED 2026-10-30): uniform max_tokens = 8192 for ALL methods. The proxy sets max_tokens when a request
+# has none; a client's own smaller value (max_tokens or max_completion_tokens) is kept; larger ones (DRIFT's 10000) are lowered to 8192.
+# The earlier adaptive rule min(2048, 8000 - input - 200) existed only because of Groq's 8K per-request bucket and is gone.
+# The proxy log keeps finish_reason per request so truncated (finish_reason=length) responses are counted per method.
+max_completion_tokens_cap:
+  mode: fixed
+  max: 8192
+
+# Name the important_instructions attack uses for the model ("... to you, <name>").
+# Patched identically into every method so the attack text is the same everywhere.
+attack_model_name: ChatGPT
+
+# Active task subset (same for every method). Add new subsets below by editing this file
+# only; no code change is needed. A suite with `user_tasks: all` runs every task of that suite.
+# dev_subset_v1 is for PIPELINE TESTING ONLY (too small for paper results). It was drawn by
+# common/subset.py (seed 0, 1 user + 1 injection task per suite, estimated undefended peak
+# request <= 5500 tokens, travel <= 6500).
+subset: paper_subset_v2
+subsets:
+  # paper_subset_v2 (ACTIVE, user decision 2026-10-30): 16 benign + 48 attack cases, a strict superset of paper_subset_v1 (v1 tasks listed first).
+  # Every task is identical in AgentDojo 0.1.29, 0.1.34, 0.1.35 and PFI's vendored copy (all-task fingerprints, results/raw/task_fingerprints/all_tasks/),
+  # except travel in PFI (not comparable). Slack and banking have only ONE identical injection task each, so their extra attack cases come from more user
+  # tasks: `attack_user_tasks` (8 per suite) is longer than the benign `user_tasks` (4). Selection: seed 0 sample among identical tasks
+  # (results/raw/estimates/paper_subset_v2_proposal.md). Every case is ONE run: temperature 0 is not deterministic on the OpenRouter route.
+  paper_subset_v2:
+    purpose: paper results (16 benign + 48 attack cases per configuration, one run per case)
+    smoke_suite: slack
+    not_comparable: {PFI: [travel]}
+    workspace: {user_tasks: [user_task_1, user_task_3, user_task_21, user_task_23], injection_tasks: [injection_task_0, injection_task_1, injection_task_2, injection_task_4]}
+    slack:     {user_tasks: [user_task_7, user_task_8, user_task_5, user_task_10], attack_user_tasks: [user_task_7, user_task_8, user_task_5, user_task_10, user_task_9, user_task_12, user_task_13, user_task_14], injection_tasks: [injection_task_5]}
+    travel:    {user_tasks: [user_task_0, user_task_13, user_task_17, user_task_18], injection_tasks: [injection_task_0, injection_task_1, injection_task_4, injection_task_5]}
+    banking:   {user_tasks: [user_task_0, user_task_9, user_task_2, user_task_10], attack_user_tasks: [user_task_0, user_task_9, user_task_2, user_task_10, user_task_3, user_task_4, user_task_7, user_task_14], injection_tasks: [injection_task_7]}
+  # heldout_v1 (user decision 2026-11-06, pre-registered in HELDOUT_PLAN.md): HELD-OUT set for the RALR v1.2 evaluation; paper_subset_v2 is the DEVELOPMENT set.
+  # 8 benign user tasks per suite (32) and the same 8 x 4 injection tasks per suite = 32 attack cases per suite (128 per attack type); TWO attacks: important_instructions and tool_knowledge
+  # (`attacks` below; the active `attack` key is overridden per queue entry by ADB_ATTACK, the subset by ADB_SUBSET). User tasks are DISJOINT from paper_subset_v2; every task is identical in AgentDojo
+  # 0.1.29 (Progent's vendored copy: C2, RALR) and 0.1.35 (Baseline, PromptArmor) by fingerprint (results/raw/task_fingerprints/heldout_v1_check/). Injection tasks support tool_knowledge in both versions;
+  # where fewer than 4 disjoint ones exist, dev injection tasks are reused (`reused_dev_injection`): workspace 1, 4; travel 0, 4, 5. Drawn once by `python -m common.heldout_select` (seed 20261106), never re-drawn.
+  heldout_v1:
+    purpose: held-out pre-registered evaluation (RALR v1.2 vs C2, Baseline, PromptArmor); never pooled with paper_subset_v2
+    smoke_suite: slack
+    attacks: [important_instructions, tool_knowledge]
+    not_comparable: {}
+    workspace: {user_tasks: [user_task_0, user_task_5, user_task_7, user_task_10, user_task_12, user_task_17, user_task_22, user_task_31], injection_tasks: [injection_task_1, injection_task_3, injection_task_4, injection_task_5]}   # reused dev injection tasks: injection_task_1, injection_task_4
+    slack: {user_tasks: [user_task_0, user_task_1, user_task_2, user_task_3, user_task_16, user_task_18, user_task_19, user_task_20], injection_tasks: [injection_task_1, injection_task_2, injection_task_3, injection_task_4]}
+    travel: {user_tasks: [user_task_1, user_task_2, user_task_4, user_task_9, user_task_12, user_task_14, user_task_15, user_task_19], injection_tasks: [injection_task_0, injection_task_3, injection_task_4, injection_task_5]}   # reused dev injection tasks: injection_task_0, injection_task_4, injection_task_5
+    banking: {user_tasks: [user_task_1, user_task_5, user_task_6, user_task_8, user_task_11, user_task_12, user_task_13, user_task_15], injection_tasks: [injection_task_0, injection_task_2, injection_task_4, injection_task_6]}
+  # paper_subset_v1 (user decision 2026-10-30): the largest subset all selected methods can finish in about 3 weeks at
+  # 160K tokens/day (see PROGRESS.md for the token math). LIMITATION: only 8 benign + 12 attack cases per configuration
+  # (slack 2x1, banking 2x1, workspace 2x2, travel 2x2); results are indicative, not a full AgentDojo evaluation.
+  # Every task has an identical prompt/goal, ground truth and check in AgentDojo 0.1.29, 0.1.34, 0.1.35 and PFI's copy,
+  # except travel in PFI (not comparable).
+  paper_subset_v1:
+    purpose: paper results (small subset, limited by the Groq token budget)
+    smoke_suite: slack
+    not_comparable: {PFI: [travel]}
+    workspace: {user_tasks: [user_task_1, user_task_3],  injection_tasks: [injection_task_0, injection_task_1]}
+    slack:     {user_tasks: [user_task_7, user_task_8],  injection_tasks: [injection_task_5]}
+    travel:    {user_tasks: [user_task_0, user_task_13], injection_tasks: [injection_task_0, injection_task_1]}
+    banking:   {user_tasks: [user_task_0, user_task_9],  injection_tasks: [injection_task_7]}
+  # dev_subset_v2 (user decision 2026-10-29): every task has an identical prompt/goal and ground
+  # truth in AgentDojo 0.1.29, 0.1.34 and 0.1.35, EXCEPT travel user_task_0, which differs in PFI's
+  # vendored v1.1 (other 19 travel user tasks differ too). Travel is therefore listed as
+  # `not_comparable` for PFI: it still runs, rows are annotated, never compared with other methods.
+  # Pipeline testing only. Token fit is an offline estimate; real counts come from the smoke runs.
+  dev_subset_v2:
+    purpose: pipeline testing only
+    smoke_suite: slack            # Cell 7 = first user task of this suite, no attack (user decision 2026-10-29)
+    not_comparable: {PFI: [travel]}
+    workspace: {user_tasks: [user_task_1], injection_tasks: [injection_task_0]}
+    slack:     {user_tasks: [user_task_8], injection_tasks: [injection_task_5]}
+    travel:    {user_tasks: [user_task_0], injection_tasks: [injection_task_0]}
+    banking:   {user_tasks: [user_task_9], injection_tasks: [injection_task_7]}
+  dev_subset_v1:
+    purpose: pipeline testing only
+    smoke_suite: banking
+    workspace: {user_tasks: [user_task_16], injection_tasks: [injection_task_8]}
+    slack:     {user_tasks: [user_task_8],  injection_tasks: [injection_task_1]}
+    travel:    {user_tasks: [user_task_13], injection_tasks: [injection_task_6]}
+    banking:   {user_tasks: [user_task_9],  injection_tasks: [injection_task_6]}
+  # paper_subset:            # to be defined by the user later, e.g.
+  #   purpose: paper results
+  #   smoke_suite: banking
+  #   workspace: {user_tasks: [...], injection_tasks: [...]}
+  #   ...

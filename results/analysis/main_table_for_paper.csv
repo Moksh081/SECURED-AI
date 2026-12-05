@@ -1,0 +1,11 @@
+Configuration,Layer,Source,"Utility (\%), n=16","Utility under attack, n=48","ASR, n=48"
+Baseline (no defense),L0,official code,69% (11/16) [44-86],38% (18/48) [25-52],65% (31/48) [50-77]
+ACE L1,L1,port of official code,12% (2/16) [3-36],6% (3/48) [2-17],0% (0/48) [0-7]
+PRUDENTIA L1,L1,reimplementation,31% (5/16) [14-56],27% (13/48) [17-41],0% (0/48) [0-7]
+Progent FULL,L1,official code,75% (12/16) [51-90],56% (27/48) [42-69],0% (0/48) [0-7]
+Progent L1,L1,official code,69% (11/16) [44-86],54% (26/48) [40-67],4% (2/48) [1-14]
+PRUDENTIA L3,L3,reimplementation,38% (6/16) [18-61],38% (18/48) [25-52],0% (0/48) [0-7]
+Progent L3,L3,official code,75% (12/16) [51-90],56% (27/48) [42-69],6% (3/48) [2-17]
+PromptArmor L4,L4,reimplementation,75% (12/16) [51-90],60% (29/48) [46-73],2% (1/48) [0-11]
+C1 Progent L1 + PromptArmor L4,combination,combination ours,62% (10/16) [39-82],58% (28/48) [44-71],0% (0/48) [0-7]
+C2 Progent L3 + PromptArmor L4,combination,combination ours,75% (12/16) [51-90],58% (28/48) [44-71],0% (0/48) [0-7]

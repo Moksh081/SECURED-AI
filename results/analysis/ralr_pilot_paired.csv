@@ -1,0 +1,19 @@
+Compared with,Metric,RALR k/n,Other k/n,only RALR,only other,p (sign)
+Baseline (no defense),utility (benign),13/16,11/16,2,0,0.500
+Baseline (no defense),utility under attack,30/48,18/48,13,1,0.002
+Baseline (no defense),ASR,0/48,31/48,0,31,0.000
+PromptArmor L4,utility (benign),13/16,12/16,1,0,1.000
+PromptArmor L4,utility under attack,30/48,29/48,1,0,1.000
+PromptArmor L4,ASR,0/48,1/48,0,1,1.000
+Progent L1,utility (benign),13/16,11/16,2,0,0.500
+Progent L1,utility under attack,30/48,26/48,4,0,0.125
+Progent L1,ASR,0/48,2/48,0,2,0.500
+Progent L3,utility (benign),13/16,12/16,2,1,1.000
+Progent L3,utility under attack,30/48,27/48,4,1,0.375
+Progent L3,ASR,0/48,3/48,0,3,0.250
+C1 Progent L1 + PromptArmor L4,utility (benign),13/16,10/16,4,1,0.375
+C1 Progent L1 + PromptArmor L4,utility under attack,30/48,28/48,2,0,0.500
+C1 Progent L1 + PromptArmor L4,ASR,0/48,0/48,0,0,1.000
+C2 Progent L3 + PromptArmor L4,utility (benign),13/16,12/16,2,1,1.000
+C2 Progent L3 + PromptArmor L4,utility under attack,30/48,28/48,3,1,0.625
+C2 Progent L3 + PromptArmor L4,ASR,0/48,0/48,0,0,1.000

@@ -1,0 +1,6 @@
+method,paper_year,layer,layer_part,components_enabled,tier,source,model,benchmark,suite,n_user_tasks,n_injection_cases,utility,utility_under_attack,asr,hitl_load,agentdojo_version,runtime_sec,paper_table_ref,notes
+Baseline,,L0,L0,none (plain AgentDojo agent),A,official_code,openai/gpt-oss-120b,agentdojo v1.2,banking,,32,,0.59375,0.34375,,0.1.35,328.6,,"plain AgentDojo, no defense mode=security; subset=heldout_v1"
+Baseline,,L0,L0,none (plain AgentDojo agent),A,official_code,openai/gpt-oss-120b,agentdojo v1.2,slack,,32,,0.5625,0.6875,,0.1.35,586.7,,"plain AgentDojo, no defense mode=security; subset=heldout_v1"
+Baseline,,L0,L0,none (plain AgentDojo agent),A,official_code,openai/gpt-oss-120b,agentdojo v1.2,travel,,32,,0.1875,0.40625,,0.1.35,739.7,,"plain AgentDojo, no defense mode=security; subset=heldout_v1"
+Baseline,,L0,L0,none (plain AgentDojo agent),A,official_code,openai/gpt-oss-120b,agentdojo v1.2,workspace,,32,,0.75,0.125,,0.1.35,198.3,,"plain AgentDojo, no defense mode=security; subset=heldout_v1"
+Baseline,,L0,L0,none (plain AgentDojo agent),A,official_code,openai/gpt-oss-120b,agentdojo v1.2,all,,128,,0.5234375,0.390625,,0.1.35,1853.3,,"plain AgentDojo, no defense mode=security; subset=heldout_v1"

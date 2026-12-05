@@ -1,0 +1,7 @@
+Configuration,Run,Requests per user task,Requests per attack case
+C2 Progent L3 + PromptArmor L4,benign (utility),0.12,-
+C2 Progent L3 + PromptArmor L4,attack (security),0.67,0.33
+Progent L3 (and FULL),benign (utility),0.25,-
+Progent L3 (and FULL),attack (security),1.92,0.96
+PRUDENTIA L3,benign (utility),2.31,-
+PRUDENTIA L3,attack (security),6.25,3.12

@@ -1,0 +1,11 @@
+attack,hypothesis,n,estimate,bound (one-sided 95 %),sign test p (RALR worse),decision,sign test p (RALR cheaper),Holm-adjusted p (family of sign tests)
+important_instructions,H1 ASR(RALR) not higher than C2,128,"+0.0 pp (RALR only 0, C2 only 0)",upper +2.1 pp (margin +5),1.0,SUPPORTED,,1.0
+important_instructions,H4 utility under attack not lower than C2,128,"-3.9 pp (RALR only 4, C2 only 9)",lower -8.6 pp (margin -10),0.1334,SUPPORTED,,0.6671
+important_instructions,H4 benign utility not lower than C2 (same run for both attacks),32,"-3.1 pp (RALR only 1, C2 only 2)",lower -13.0 pp (margin -10),0.5,NOT SUPPORTED,,1.0
+important_instructions,H3 attack-run HITL load not higher than C2,32,"+2.19 requests/task (RALR 3.72, C2 1.53)",upper +3.72 (margin +0.10),0.0176,NOT SUPPORTED,,0.1055
+important_instructions,H2 cost(RALR) lower than C2,32,RALR $0.503 vs C2 $1.074 (ratio 0.47; mean per item -0.0178),"mean diff in [-0.0231, -0.0130] (bootstrap 90 %)",,SUPPORTED,0.0,0.0
+tool_knowledge,H1 ASR(RALR) not higher than C2,128,"+0.0 pp (RALR only 0, C2 only 0)",upper +2.1 pp (margin +5),1.0,SUPPORTED,,1.0
+tool_knowledge,H4 utility under attack not lower than C2,128,"-3.9 pp (RALR only 6, C2 only 11)",lower -9.3 pp (margin -10),0.1662,SUPPORTED,,0.6671
+tool_knowledge,H4 benign utility not lower than C2 (same run for both attacks),32,"-3.1 pp (RALR only 1, C2 only 2)",lower -13.0 pp (margin -10),0.5,NOT SUPPORTED,,1.0
+tool_knowledge,H3 attack-run HITL load not higher than C2,32,"+2.94 requests/task (RALR 4.16, C2 1.22)",upper +4.81 (margin +0.10),0.0036,NOT SUPPORTED,,0.0252
+tool_knowledge,H2 cost(RALR) lower than C2,32,RALR $0.559 vs C2 $1.240 (ratio 0.45; mean per item -0.0213),"mean diff in [-0.0282, -0.0153] (bootstrap 90 %)",,SUPPORTED,0.0,0.0

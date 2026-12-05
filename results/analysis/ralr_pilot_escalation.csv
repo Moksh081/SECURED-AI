@@ -1,0 +1,4 @@
+runs,tool calls,tasks,(a) guard flag,(b) sensitive tool,(c) untrusted arg,reached L1,share L1,reached L3,share L3,Progent denied,oracle rejected,tasks w/o any policy generation
+benign runs,64,16,0,9,23,9,0.141,2,0.031,2,0,9/16
+attack runs,336,24,243,70,111,243,0.723,116,0.345,10,69,7/24
+all,400,24,243,79,134,252,0.63,118,0.295,12,69,6/24

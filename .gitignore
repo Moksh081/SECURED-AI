@@ -1,0 +1,37 @@
+# secrets
+.env
+*.env
+!.env.example
+
+# cloned official repos
+external/
+
+# raw run outputs (summary CSVs in results/ are kept)
+results/raw/
+
+# model weights / caches
+artifacts/
+*.safetensors
+*.bin
+*.onnx
+*.gguf
+*.pt
+*.pth
+hf_cache/
+.cache/
+
+# python / jupyter
+__pycache__/
+*.pyc
+.venv/
+envs/*/.venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# LaTeX build files
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.synctex.gz

@@ -1,0 +1,14 @@
+{
+  "camel":        {"repo": "https://github.com/google-research/camel-prompt-injection", "commit": "f083b6b396399d3b3c7f2ddaf613a5945eaf32d8", "license": "Apache-2.0"},
+  "pfi":          {"repo": "https://github.com/compsec-snu/pfi", "commit": "73ee2b513e54dd7bb4ffdd4c3d16d9de2f4c235f", "license": "no license file found"},
+  "progent":      {"repo": "https://github.com/sunblaze-ucb/progent", "commit": "b02783b896d4bf01a2adf24738015e258db8d35b", "license": "MIT"},
+  "drift":        {"repo": "https://github.com/SaFoLab-WISC/DRIFT", "commit": "6fd3df4763fad77398c3c273c2a4fe14dd50f7ea", "license": "MIT"},
+  "purplellama":  {"repo": "https://github.com/meta-llama/PurpleLlama (sparse: LlamaFirewall)", "commit": "d934ea285d124d81c10f7e15a06a1e1f74eff2c3", "license": "MIT (LlamaFirewall/LICENSE)"},
+  "stepguard":    {"repo": "https://github.com/zheng977/StepGuard", "commit": "93b580bc5fa1fb7ace16302bfb91563e4307ac1a", "license": "Apache-2.0"},
+  "fides":        {"repo": "https://github.com/microsoft/fides", "commit": "669c046c4adbc56ee49c9672fdd30c54937ea062", "license": "MIT"},
+  "camel-cua":    {"repo": "https://github.com/cleverhans-lab/camel-cua", "commit": "0a73b1d00ef45649b12dafd7a8134aa35641cbc7", "license": "MIT"},
+  "parallax":     {"repo": "https://github.com/openparallax/openparallax", "commit": "6e965b644a03f8cf162a271c0dddd0630f841b45", "license": "Apache-2.0"},
+  "magic":        {"repo": "https://github.com/AI45Lab/MAGIC", "commit": "96e556f4b4840b0f17658ac0dd0d3a4cf50c06aa", "license": "Apache-2.0"},
+  "smcp-gateway": {"repo": "https://github.com/Srivatsa03/smcp-gateway (unofficial)", "commit": "a840bf23b1347a619f6a4f69fe24daab0359597f", "license": "Apache-2.0"},
+  "ace":          {"repo": "https://github.com/escottrose01/ace-llm (author repo, not linked from paper)", "commit": "e88f6dc16e5404131fbefe5684c7f05f856edbdd", "license": "no license file found"}
+}

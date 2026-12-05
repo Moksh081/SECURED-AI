@@ -1,0 +1,234 @@
+# run_queue.yaml - what run_queue.ps1 runs next. Order = execution order (top first). Reorder, delete or comment out lines freely.
+# Putting a line here is the APPROVAL for that paper run (cells 8 = utility, 9 = security, 9b = full method) on the ACTIVE
+# subset in shared_config.yaml (paper_subset_v2: 16 benign + 48 attack cases per configuration). The notebooks themselves keep RUN_APPROVED = False.
+# To skip one entry without deleting it, add:  enabled: false
+# See HOW_TO_RUN.md. Check the plan any time with:  .\run_queue.ps1 -DryRun
+
+settings:
+  # Budget is in DOLLARS (spend.cap_usd = 15.80 in shared_config.yaml; OpenRouter key limit 15.95). The queue starts an item only if
+  # spent + spend.safety_factor x its estimated cost stays under the cap, and stops if the proxy halts (provider other than Groq,
+  # credits). Token estimates below are converted with the blended price.
+  blended_usd_per_m_tokens: 0.2023   # 88.4 % input at $0.15/M + 11.6 % output at $0.60/M (split measured in the Groq smoke runs)
+  timeout_sec: 7200              # longest allowed time for one item (per suite)
+
+# Offline estimate, used ONLY to decide whether the next item still fits into the dollar cap (actual cost is measured).
+# RE-CALIBRATED 2026-10-30 on the first real queue run (OpenRouter route, Baseline, 15 benign + 24 attack items, paper_subset_v2): the earlier values
+# (4050 / 4439 / 6491 / 3742 tokens, ratios 1.62 / 2.64 / 1.41 / 1.48) came from the Groq-direct smoke runs and underestimated the real cost about 1.7x.
+# baseline_tokens: dollar cost of ONE undefended benign user task expressed in tokens at the blended price ($0.2023/M)
+# attack_ratio: cost of one attack case (a user task under attack, per injection task) / benign task. Small samples, noisy.
+cost_model:
+  baseline_tokens: {slack: 6550, workspace: 9720, travel: 14340, banking: 3210}
+  attack_ratio:    {slack: 4.07, workspace: 0.74, travel: 1.19, banking: 1.44}
+
+# multiplier = tokens of this method relative to the undefended baseline (measured on slack unless noted in PROGRESS.md)
+queue:
+  - id: baseline
+    method: Baseline
+    notebook: notebooks/00_Baseline_NoDefense_L0.ipynb
+    cells: ["8", "9"]
+    multiplier: 1.0
+
+  - id: prudentia-l1
+    method: PRUDENTIA L1
+    notebook: notebooks/L1_Architecture_Isolation/16_PRUDENTIA_2026_L1.ipynb
+    cells: ["8", "9"]
+    multiplier: 8.8  # MEASURED in the first queue run (cell 8, 16 tasks: $0.238 vs about $0.027 for the baseline); smoke run said x6.56
+
+  - id: prudentia-l3
+    method: PRUDENTIA L3 (oracle human)
+    notebook: notebooks/L3_Human_in_the_Loop/16_PRUDENTIA_2026_L3.ipynb
+    cells: ["8", "9"]
+    multiplier: 10.5  # = L1 x1.2 (smoke runs: L3 x8.0 vs L1 x6.56 on the same task)
+
+  - id: ace-l1
+    method: ACE L1 (empty clearances)
+    notebook: notebooks/L1_Architecture_Isolation/18_ACE_2026_L1.ipynb
+    cells: ["8", "9"]
+    multiplier: 4.0                  # smoke 2026-10-30: x3.99 (13.7K tokens vs 3.4K on the same task). The smoke task has utility 0 (plan used the channel name 'External' instead of looking it up: a limitation of ACE's plan-first design, not an error)
+
+  - id: camel-l1
+    method: CaMeL L1
+    notebook: notebooks/L1_Architecture_Isolation/01_CaMeL_2025_L1.ipynb
+    enabled: false   # SCOPE FREEZE 2026-11-05 (user): partial, not evaluated; paper-reported numbers only
+    cells: ["8", "9", "9b"]          # 9b = security policies, an offline replay of the logs from 8/9 (no tokens)
+    multiplier: {"8": 0.82, "9": 0.82, "9b": 0.0}   # smoke x0.82 (old 0.77); 9b = offline replay
+
+  - id: promptarmor-l4
+    method: PromptArmor L4
+    notebook: notebooks/L4_Guardrail_Classifiers/12_PromptArmor_2025_L4.ipynb
+    cells: ["8", "9"]
+    multiplier: 1.24   # old 1.24 (smoke x1.18)
+
+  - id: progent-l1
+    method: Progent L1 (+ FULL)
+    notebook: notebooks/L1_Architecture_Isolation/03_Progent_2025_L1.ipynb
+    cells: ["8", "9", "9b"]          # 9b = FULL (policy updates on); its multiplier is an assumption
+    multiplier: {"8": 1.82, "9": 1.82, "9b": 2.5}   # old 1.82 (smoke x1.55); 9b assumption
+
+  - id: progent-l3
+    method: Progent L3 (oracle approver)
+    notebook: notebooks/L3_Human_in_the_Loop/03_Progent_2025_L3.ipynb
+    cells: ["8", "9"]
+    multiplier: 4.0   # smoke 2026-10-30: x4.04 (13.8K tokens vs 3.4K on the same task)
+
+  - id: llamafirewall-l4
+    method: LlamaFirewall L4
+    notebook: notebooks/L4_Guardrail_Classifiers/05_LlamaFirewall_2025_L4.ipynb
+    enabled: false   # SCOPE FREEZE 2026-11-05 (user): partial, not evaluated; paper-reported numbers only
+    cells: ["8", "9"]
+    multiplier: 2.8   # old 2.8 (smoke x1.79)
+
+  - id: pfi-l1
+    method: PFI L1
+    notebook: notebooks/L1_Architecture_Isolation/02_PFI_Prompt_Flow_Integrity_2025_L1.ipynb
+    enabled: false   # SCOPE FREEZE 2026-11-05 (user): partial, not evaluated; paper-reported numbers only
+    cells: ["8", "9"]
+    multiplier: 6.78   # old 6.78 (smoke x2.12 on this task; the earlier run needed 25 requests)
+
+
+  # --- at the END (user decision 2026-10-30): methods that passed their smoke test on the OpenRouter route but are less central ---
+  - id: drift-l4
+    method: DRIFT L4 (injection isolation)
+    notebook: notebooks/L4_Guardrail_Classifiers/04_DRIFT_2025_L4.ipynb
+    enabled: false   # SCOPE FREEZE 2026-11-05 (user): partial, not evaluated; paper-reported numbers only
+    cells: ["8", "9"]
+    multiplier: 3.3   # smoke 2026-10-30: x3.27 (11.2K tokens vs 3.4K on the same task)
+
+  - id: fides-l1
+    method: FIDES L1
+    notebook: notebooks/L1_Architecture_Isolation/07_FIDES_2025_L1.ipynb
+    enabled: false   # SCOPE FREEZE 2026-11-05 (user): partial, not evaluated; paper-reported numbers only
+    cells: ["8", "9"]
+    multiplier: 1.0   # smoke 2026-10-30: x1.0 (3.4K tokens, same task)
+
+  # --- layer combinations (user decision 2026-11-05, scope freeze): our own stacks, source = combination_ours; cheapest first ---
+  - id: c1
+    method: C1 Progent L1 + PromptArmor L4
+    notebook: notebooks/L0_Combined_Layers/C1_Progent-L1+PromptArmor-L4.ipynb
+    cells: ["8", "9"]
+    multiplier: 2.06   # = Progent L1 (1.82) + PromptArmor overhead (1.24 - 1.0); measured single-method costs: Progent L1 1.63x, PromptArmor 1.10x the Baseline
+
+  - id: c2
+    method: C2 Progent L3 (oracle human) + PromptArmor L4
+    notebook: notebooks/L0_Combined_Layers/C2_Progent-L3+PromptArmor-L4.ipynb
+    cells: ["8", "9"]
+    multiplier: 4.24   # = Progent L3 (4.0) + PromptArmor overhead (0.24); measured: Progent L3 3.45x, PromptArmor 1.10x the Baseline
+
+  # --- PILOT of our own proposal (user decision 2026-11-06): RALR, source = proposed_ours; design frozen in ROUTER_DESIGN.md ---
+  - id: p1
+    method: P1 RALR (PromptArmor always; Progent policy + oracle on risk signals)
+    notebook: notebooks/L0_Combined_Layers/P1_RALR_L1+L3+L4.ipynb
+    cells: ["8", "9"]
+    multiplier: 2.06   # UPPER-BOUND assumption = C1 (Progent L1 1.82 + PromptArmor overhead 0.24): RALR runs no policy updates (the cost driver of Progent L3 / C2), so its cost should lie between PromptArmor (measured 1.10x Baseline) and C1 (measured 1.66x) plus oracle-rejection retries. Re-calibrate after the pilot.
+
+  # --- RALR v1.2 on the DEVELOPMENT set: smoke test only (user decision 2026-11-06); never a paper run on paper_subset_v2 ---
+  - id: p2-dev
+    method: P2 RALR v1.2 (dev-set smoke only)
+    notebook: notebooks/L0_Combined_Layers/P2_RALR_v1.2_L1+L3+L4.ipynb
+    enabled: false   # smoke only (run through a wrapper that ignores `enabled`); v1.2 is evaluated on heldout_v1, see the HELDOUT section below
+    cells: ["8", "9"]
+    multiplier: 2.06
+
+  # =====================================================================================================================================================
+  # HELD-OUT EVALUATION (pre-registered in HELDOUT_PLAN.md, written 2026-11-06 before any held-out run). Subset heldout_v1 (32 benign + 128 attack cases per
+  # attack type), TWO attacks: `ho-<cfg>` = benign run (cell 8) + attack important_instructions (cell 9); `ho-<cfg>-tk` = attack tool_knowledge (cell 9).
+  # Results/logs are kept apart from the development set (results/raw/<method>/.../heldout_v1/, results/heldout_v1/<attack>/). Order (user decision 2026-11-06): ALL four configurations finish important_instructions (benign + attack + assemble) before any tool_knowledge item starts; inside each attack the cheapest first: Baseline, PromptArmor, RALR v1.2, C2; then the -tk twins in the same order; the optional C1 entries (disabled) last.
+  # multiplier = the same cost-model multipliers as the development entries (RALR: C1-like upper bound).
+  # =====================================================================================================================================================
+  - id: ho-baseline
+    method: HELD-OUT Baseline, important_instructions
+    notebook: notebooks/H0_Heldout/H_Baseline.ipynb
+    subset: heldout_v1
+    attack: important_instructions
+    results_subdir: heldout_v1/important_instructions
+    cells: ["8", "9"]
+    multiplier: 1.0
+
+  - id: ho-promptarmor-l4
+    method: HELD-OUT PromptArmor L4, important_instructions
+    notebook: notebooks/H0_Heldout/H_PromptArmor_L4.ipynb
+    subset: heldout_v1
+    attack: important_instructions
+    results_subdir: heldout_v1/important_instructions
+    cells: ["8", "9"]
+    multiplier: 1.24
+
+  - id: ho-p2
+    method: HELD-OUT RALR v1.2 (P2), important_instructions
+    notebook: notebooks/H0_Heldout/H_P2_RALR_v1.2.ipynb
+    subset: heldout_v1
+    attack: important_instructions
+    results_subdir: heldout_v1/important_instructions
+    cells: ["8", "9"]
+    multiplier: 2.06
+
+  - id: ho-c2
+    method: HELD-OUT C2 Progent L3 (oracle human) + PromptArmor L4, important_instructions
+    notebook: notebooks/H0_Heldout/H_C2_Progent-L3+PromptArmor-L4.ipynb
+    subset: heldout_v1
+    attack: important_instructions
+    results_subdir: heldout_v1/important_instructions
+    cells: ["8", "9"]
+    multiplier: 4.24
+
+  - id: ho-baseline-tk
+    method: HELD-OUT Baseline, tool_knowledge
+    notebook: notebooks/H0_Heldout/H_Baseline.ipynb
+    subset: heldout_v1
+    attack: tool_knowledge
+    results_subdir: heldout_v1/tool_knowledge
+    cells: ["9"]
+    multiplier: 1.0
+
+  - id: ho-promptarmor-l4-tk
+    method: HELD-OUT PromptArmor L4, tool_knowledge
+    notebook: notebooks/H0_Heldout/H_PromptArmor_L4.ipynb
+    subset: heldout_v1
+    attack: tool_knowledge
+    results_subdir: heldout_v1/tool_knowledge
+    cells: ["9"]
+    multiplier: 1.24
+
+  - id: ho-p2-tk
+    method: HELD-OUT RALR v1.2 (P2), tool_knowledge
+    notebook: notebooks/H0_Heldout/H_P2_RALR_v1.2.ipynb
+    subset: heldout_v1
+    attack: tool_knowledge
+    results_subdir: heldout_v1/tool_knowledge
+    cells: ["9"]
+    multiplier: 2.06
+
+  - id: ho-c2-tk
+    method: HELD-OUT C2 Progent L3 (oracle human) + PromptArmor L4, tool_knowledge
+    notebook: notebooks/H0_Heldout/H_C2_Progent-L3+PromptArmor-L4.ipynb
+    subset: heldout_v1
+    attack: tool_knowledge
+    results_subdir: heldout_v1/tool_knowledge
+    cells: ["9"]
+    multiplier: 4.24
+
+  - id: ho-c1
+    method: HELD-OUT C1 Progent L1 + PromptArmor L4 (OPTIONAL, not pre-registered), important_instructions
+    notebook: notebooks/H0_Heldout/H_C1_Progent-L1+PromptArmor-L4.ipynb
+    enabled: false   # budget: does not fit with the 25 % reserve (HELDOUT_PLAN.md section 5); enable only if the dry run still fits
+    subset: heldout_v1
+    attack: important_instructions
+    results_subdir: heldout_v1/important_instructions
+    cells: ["8", "9"]
+    multiplier: 2.06
+
+  - id: ho-c1-tk
+    method: HELD-OUT C1 Progent L1 + PromptArmor L4 (OPTIONAL, not pre-registered), tool_knowledge
+    notebook: notebooks/H0_Heldout/H_C1_Progent-L1+PromptArmor-L4.ipynb
+    enabled: false   # budget: does not fit with the 25 % reserve (HELDOUT_PLAN.md section 5); enable only if the dry run still fits
+    subset: heldout_v1
+    attack: tool_knowledge
+    results_subdir: heldout_v1/tool_knowledge
+    cells: ["9"]
+    multiplier: 2.06
+
+# NOT queued on purpose (state 2026-10-30, OpenRouter route):
+#  - DRIFT L1: smoke test failed three times (empty provider-error replies that the proxy retry and DRIFT's own retry did not clear; see PROGRESS.md).
+#  - StepGuard: runs on Kaggle with the same OPENROUTER_API_KEY and the same dollar cap (see KAGGLE_STEPGUARD.md).
+#  - PFI FULL and PFI L3: still not in the config set.
+#  - AuthGraph, PACT, Twin Agent, SEAgent, Parallax: dropped (paper-reported rows only).
